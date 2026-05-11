@@ -1,0 +1,9 @@
+%% Generated. Decision tree for The agentic SOC is here. Platform teams: here is what you own..
+flowchart TD
+    Q1{Is this a routine detection?}
+    Q1 -- yes --> Q2{Confidence band > 0.95?}
+    Q2 -- yes --> AUTO[Autonomous resolution + audit]
+    Q2 -- no --> HUMAN[Escalate with context]
+    Q1 -- no --> Q3{Cross-system correlation needed?}
+    Q3 -- yes --> COR[Correlation agent]
+    Q3 -- no --> HUMAN

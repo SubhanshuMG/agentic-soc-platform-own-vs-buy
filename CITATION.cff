@@ -1,0 +1,21 @@
+      cff-version: 1.2.0
+      message: >
+        If you reference this article, please cite it using the metadata
+        below.
+      title: "The agentic SOC is here. Platform teams: here is what you own."
+      abstract: "Part of The Intelligent Infrastructure Playbook. Category: DevSecOps."
+      type: article
+      authors:
+        - family-names: Gupta
+          given-names: Subhanshu Mohan
+          email: subhanshugupta0@gmail.com
+          website: https://blogs.subhanshumg.com
+      date-released: "2026-04-24"
+      url: "https://blogs.subhanshumg.com/agentic-soc-platform-own-vs-buy"
+      repository-code: "https://github.com/SubhanshuMG/agentic-soc-platform-own-vs-buy"
+      license: CC-BY-4.0
+      keywords:
+        - agentic-soc
+- ai
+- secops
+- platform

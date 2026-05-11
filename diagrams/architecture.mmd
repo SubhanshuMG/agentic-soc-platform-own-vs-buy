@@ -1,0 +1,13 @@
+%% Generated. Agentic SOC flow for The agentic SOC is here. Platform teams: here is what you own..
+flowchart LR
+    classDef sig fill:#1f2a37,stroke:#93c5fd,color:#dbeafe
+    classDef agent fill:#1f2a37,stroke:#c4b5fd,color:#ede9fe
+    classDef gate fill:#2a1f1f,stroke:#fda4af,color:#fecaca
+    TEL["Platform telemetry (OTel + OCSF)"]:::sig
+    DET["Detection AI (Sigma rules)"]:::agent
+    COR["Correlation AI (graph engine)"]:::agent
+    RES["Response AI (runbook executor)"]:::agent
+    HUMAN["Human (exception tier)"]:::gate
+    TEL --> DET --> COR --> RES
+    RES -->|low confidence| HUMAN
+    RES -->|high confidence| CLOSE["Auto-resolve + audit trail"]

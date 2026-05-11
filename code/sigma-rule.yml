@@ -1,0 +1,27 @@
+# The agentic SOC is here. Platform teams: here is what you own.
+# Sigma detection rule (vendor-agnostic, compiles to Splunk/Elastic/Chronicle).
+title: Suspicious container exec of shell
+id: 6fa5e0c8-5a6a-4bd4-ae3d-9b55e0f1a001
+status: stable
+description: Detects an exec into a container that launches a shell after startup.
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_proc:
+        Image|endswith:
+            - '/bash'
+            - '/sh'
+            - '/zsh'
+    selection_parent:
+        ParentImage|endswith:
+            - '/containerd-shim-runc-v2'
+            - '/runc'
+    condition: selection_proc and selection_parent
+falsepositives:
+    - Maintenance exec
+    - Kubernetes kubectl exec by trusted operators
+level: high
+tags:
+    - attack.execution
+    - attack.t1609

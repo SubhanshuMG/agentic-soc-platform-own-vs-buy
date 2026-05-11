@@ -1,0 +1,17 @@
+digraph G {
+  rankdir="LR";
+  bgcolor="transparent";
+  node [fontname="Helvetica", fontsize=14, shape=box, style="filled,rounded", fillcolor="#1a1e27", color="#8892b0", fontcolor="#ffffff", penwidth=2];
+  edge [fontname="Helvetica", fontsize=11, color="#7b8296", fontcolor="#cfd6e4", penwidth=1.4, arrowsize=0.8];
+  graph [fontname="Helvetica", fontsize=12, fontcolor="#cfd6e4", style="rounded", bgcolor="transparent", color="#3a4055"];
+  compound=true;
+  "TEL" [label="\"Platform telemetry (OTel + OCSF)\"", shape=box, style="filled,rounded" fillcolor="#1f2a37" color="#93c5fd" fontcolor="#dbeafe" penwidth=2];
+  "DET" [label="\"Detection AI (Sigma rules)\"", shape=box, style="filled,rounded" fillcolor="#1f2a37" color="#c4b5fd" fontcolor="#ede9fe" penwidth=2];
+  "COR" [label="\"Correlation AI (graph engine)\"", shape=box, style="filled,rounded" fillcolor="#1f2a37" color="#c4b5fd" fontcolor="#ede9fe" penwidth=2];
+  "RES" [label="\"Response AI (runbook executor)\"", shape=box, style="filled,rounded" fillcolor="#1f2a37" color="#c4b5fd" fontcolor="#ede9fe" penwidth=2];
+  "HUMAN" [label="\"Human (exception tier)\"", shape=box, style="filled,rounded" fillcolor="#2a1f1f" color="#fda4af" fontcolor="#fecaca" penwidth=2];
+  "CLOSE" [label="\"Auto-resolve + audit trail\"", shape=box, style="filled,rounded" fillcolor="#1a1e27" color="#8892b0" fontcolor="#ffffff" penwidth=2];
+  "TEL" -> "DET" [style="solid"];
+  "RES" -> "HUMAN" [style="solid", label="low confidence"];
+  "RES" -> "CLOSE" [style="solid", label="high confidence"];
+}

@@ -1,0 +1,36 @@
+# The agentic SOC is here. Platform teams: here is what you own.
+# Structured runbook: handle a container-exec alert.
+name: container-exec-triage
+version: 1
+preconditions:
+  - cluster: { in: [prod-a, prod-b, prod-c] }
+  - alert_severity: { gte: high }
+  - on_call: { available: true }
+steps:
+  - id: gather_context
+    reversible: true
+    action: shell
+    command: kubectl describe pod ${alert.pod} -n ${alert.namespace}
+  - id: check_image_provenance
+    reversible: true
+    action: shell
+    command: cosign verify ${alert.image}
+  - id: cordon_node
+    reversible: true
+    action: shell
+    command: kubectl cordon ${alert.node}
+  - id: snapshot_pod
+    reversible: true
+    action: shell
+    command: crictl ps -a --name ${alert.pod}
+  - id: human_gate
+    reversible: false
+    action: approval
+    approvers: [sre-oncall, security-lead]
+  - id: terminate_pod
+    reversible: false
+    action: shell
+    command: kubectl delete pod ${alert.pod} -n ${alert.namespace}
+cleanup:
+  - kubectl uncordon ${alert.node}
+# Tech components referenced: Microsoft Sentinel AI, Splunk Agentic SOC (RSAC 2026), Google SecOps + Torq, Stellar Cyber, Radiant Security, OpenTelemetry pipeline, OCSF schema, structured runbook library.
